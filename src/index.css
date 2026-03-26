@@ -1,5 +1,3 @@
-
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,7 +10,6 @@
   }
 
   html { scroll-behavior: smooth; }
-
 
   body {
     @apply font-body antialiased;
@@ -30,18 +27,18 @@
 
 @layer components {
 
-
+  /* ── Card ─────────────────────────────────────────────── */
   .card {
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(99,102,241,0.12);
-    @apply rounded-3xl shadow-lg;
+    @apply rounded-2xl sm:rounded-3xl shadow-lg;
   }
 
-
+  /* ── Input ───────────────────────────────────────────── */
   .input {
-    @apply w-full rounded-xl px-4 py-3.5 text-sm outline-none transition-all duration-200 font-body;
+    @apply w-full rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 text-sm outline-none transition-all duration-200 font-body;
     background: #f5f6fb;
     border: 1.5px solid #dde0f0;
     color: #1e2340;
@@ -55,22 +52,22 @@
   .input-err { border-color: #ef4444 !important; }
   .input-err:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important; }
 
-
+  /* ── Label ───────────────────────────────────────────── */
   .field-label {
-    @apply block text-[10px] font-mono uppercase tracking-widest mb-2;
+    @apply block text-[10px] font-mono uppercase tracking-widest mb-1.5 sm:mb-2;
     color: #8b8fa8;
     letter-spacing: 0.14em;
   }
 
-
+  /* ── Error text ──────────────────────────────────────── */
   .field-error {
     @apply flex items-center gap-1.5 text-xs mt-1.5;
     color: #dc2626;
   }
 
-
+  /* ── Primary button ──────────────────────────────────── */
   .btn {
-    @apply w-full flex items-center justify-center gap-2 text-white text-sm font-semibold font-display px-6 py-3.5 rounded-xl transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply w-full flex items-center justify-center gap-2 text-white text-sm font-semibold font-display px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer;
     background: linear-gradient(135deg, #6366f1 0%, #4f46e5 60%, #4338ca 100%);
     box-shadow: 0 4px 14px rgba(99,102,241,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
     letter-spacing: 0.02em;
@@ -81,25 +78,30 @@
   }
   .btn:active:not(:disabled) { transform: translateY(0); }
 
-
+  /* ── Alerts ──────────────────────────────────────────── */
   .alert-success {
-    @apply rounded-xl p-4 text-sm font-body;
+    @apply rounded-xl p-3.5 sm:p-4 text-sm font-body;
     background: rgba(22,163,74,0.08);
     border: 1px solid rgba(22,163,74,0.2);
     color: #15803d;
   }
   .alert-error {
-    @apply rounded-xl p-4 text-sm font-body;
+    @apply rounded-xl p-3.5 sm:p-4 text-sm font-body;
     background: rgba(239,68,68,0.07);
     border: 1px solid rgba(239,68,68,0.18);
     color: #dc2626;
   }
 
-
+  /* ── Badge ───────────────────────────────────────────── */
   .badge-green {
     @apply inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full;
     background: rgba(22,163,74,0.1);
     border: 1px solid rgba(22,163,74,0.2);
     color: #16a34a;
+  }
+
+  /* ── Mobile bottom nav safe area ─────────────────────── */
+  .mobile-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
   }
 }

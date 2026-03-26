@@ -1,21 +1,19 @@
-/** @type {import('tailwindcss').Config} */
+
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      fontFamily: {
-        display: ['Syne', 'sans-serif'],
-        body:    ['DM Sans', 'sans-serif'],
-        mono:    ['DM Mono', 'monospace'],
+      // ── Custom breakpoints ─────────────────────────────
+      screens: {
+        'xs': '480px',   // Extra small — between mobile and sm
+        // sm: 640px  (default)
+        // md: 768px  (default)
+        // lg: 1024px (default)
+        // xl: 1280px (default)
       },
+
+      // ── Colors ─────────────────────────────────────────
       colors: {
- 
-        surface:  '#f0f2f8',
-        card:     '#ffffff',
-        border:   '#dde0f0',
-        muted:    '#8b8fa8',
-        heading:  '#1e2340',
-        body:     '#3d4166',
         brand: {
           50:  '#eef2ff',
           100: '#e0e7ff',
@@ -28,15 +26,29 @@ export default {
           800: '#3730a3',
           900: '#312e81',
         },
+        surface:  '#f0f2f8',
+        border:   '#e2e5f0',
+        heading:  '#1e2340',
+        body:     '#3d4163',
+        muted:    '#8b8fa8',
       },
+
+      // ── Fonts ──────────────────────────────────────────
+      fontFamily: {
+        display: ['Syne', 'sans-serif'],
+        body:    ['DM Sans', 'sans-serif'],
+        mono:    ['JetBrains Mono', 'monospace'],
+      },
+
+      // ── Animation ──────────────────────────────────────
       animation: {
-        'spin-slow': 'spin 1.2s linear infinite',
-        'fade-up':   'fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) forwards',
+        'fade-up':    'fadeUp 0.4s ease-out both',
+        'spin-slow':  'spin 1s linear infinite',
       },
       keyframes: {
         fadeUp: {
-          from: { opacity: 0, transform: 'translateY(18px)' },
-          to:   { opacity: 1, transform: 'translateY(0)' },
+          '0%':   { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },

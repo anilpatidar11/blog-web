@@ -11,22 +11,21 @@ import BackendError from '../components/ui/BackendError'
 import Spinner from '../components/ui/Spinner'
 
 export default function LoginPage() {
-  const dispatch  = useDispatch()
-  const navigate  = useNavigate()
-  const location  = useLocation()
-  const loading   = useSelector(selectAuthLoading)
-  const error     = useSelector(selectAuthError)
-  const isAuth    = useSelector(selectIsAuth)
-  const from      = location.state?.from?.pathname || '/dashboard'
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const loading  = useSelector(selectAuthLoading)
+  const error    = useSelector(selectAuthError)
+  const isAuth   = useSelector(selectIsAuth)
+  const from     = location.state?.from?.pathname || '/dashboard'
 
   useEffect(() => { if (isAuth) navigate(from, { replace: true }) }, [isAuth, navigate, from])
   useEffect(() => { dispatch(clearError()) }, [dispatch])
 
   return (
     <AuthLayout>
-      {/* Heading */}
-      <div className="mb-7">
-        <h1 className="font-display text-[22px] font-bold text-heading tracking-tight leading-tight">
+      <div className="mb-6 sm:mb-7">
+        <h1 className="font-display text-xl sm:text-[22px] font-bold text-heading tracking-tight leading-tight">
           Welcome back
         </h1>
         <p className="text-muted text-sm font-body mt-1.5">
@@ -37,7 +36,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      {error && <div className="mb-5"><BackendError error={error} /></div>}
+      {error && <div className="mb-4 sm:mb-5"><BackendError error={error} /></div>}
 
       <Formik
         initialValues={{ email: '', password: '' }}
@@ -64,8 +63,7 @@ export default function LoginPage() {
         </Form>
       </Formik>
 
-      {/* Hint */}
-      <div className="mt-6 px-4 py-3 rounded-xl bg-brand-50 border border-brand-100">
+      <div className="mt-5 sm:mt-6 px-3 sm:px-4 py-3 rounded-xl bg-brand-50 border border-brand-100">
         <p className="text-muted text-[11px] font-body text-center leading-relaxed">
           New user? Check your inbox for a{' '}
           <span className="text-brand-600 font-medium">verification email</span>

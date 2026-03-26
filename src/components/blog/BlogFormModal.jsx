@@ -20,7 +20,7 @@ export default function BlogFormModal({ blog = null, onClose }) {
   const error     = useSelector(selectBlogError)
   const fileRef   = useRef(null)
   const [imagePreview, setImagePreview] = useState(blog?.image || null)
-  const [imageFile, setImageFile]       = useState(null)
+  const [imageFile,    setImageFile]    = useState(null)
   const isEdit = Boolean(blog)
 
   const handleFileChange = (e) => {
@@ -35,59 +35,50 @@ export default function BlogFormModal({ blog = null, onClose }) {
     fd.append('title', values.title)
     fd.append('content', values.content)
     if (imageFile) fd.append('image', imageFile)
-
-    let res
-    if (isEdit) {
-      res = await dispatch(updateBlog({ id: blog._id, formData: fd }))
-    } else {
-      res = await dispatch(createBlog(fd))
-    }
+    const res = isEdit
+      ? await dispatch(updateBlog({ id: blog._id, formData: fd }))
+      : await dispatch(createBlog(fd))
     if (!res.error) onClose()
   }
 
   return (
     <Modal onClose={onClose}>
-
-      <div className="flex items-center justify-between mb-5">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4 sm:mb-5">
         <div>
-          <h3 className="font-display font-bold text-lg text-heading">
+          <h3 className="font-display font-bold text-base sm:text-lg text-heading">
             {isEdit ? 'Edit Blog' : 'Create New Blog'}
           </h3>
           <p className="text-muted text-xs font-body mt-0.5">
-            {isEdit ? 'Update your blog post' : 'Share your thoughts with the world'}
+            {isEdit ? 'Update your blog post' : 'Share your thoughts'}
           </p>
         </div>
         <button onClick={onClose}
-          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-muted transition-colors cursor-pointer">
+          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-muted cursor-pointer">
           <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
+      {error && <div className="alert-error mb-3 text-sm">{error.message}</div>}
 
-      {error && (
-        <div className="alert-error mb-4 text-sm">{error.message}</div>
-      )}
-
-    
-      <div
-        onClick={() => fileRef.current?.click()}
-        className="mb-4 relative w-full h-32 rounded-xl border-2 border-dashed border-border bg-surface cursor-pointer hover:border-brand-400 hover:bg-brand-50 transition-all duration-150 overflow-hidden flex items-center justify-center"
-      >
-        {imagePreview ? (
-          <img src={imagePreview} alt="preview" className="w-full h-full object-cover" />
-        ) : (
-          <div className="text-center">
-            <svg className="mx-auto mb-1.5 text-muted" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0z" />
-            </svg>
-            <p className="text-xs text-muted font-body">Click to add cover image <span className="text-muted/60">(optional)</span></p>
-          </div>
-        )}
+      {/* Image upload */}
+      <div onClick={() => fileRef.current?.click()}
+        className="mb-4 relative w-full h-28 sm:h-32 rounded-xl border-2 border-dashed border-border bg-surface cursor-pointer hover:border-brand-400 hover:bg-brand-50 transition-all overflow-hidden flex items-center justify-center">
+        {imagePreview
+          ? <img src={imagePreview} alt="preview" className="w-full h-full object-cover" />
+          : (
+            <div className="text-center px-4">
+              <svg className="mx-auto mb-1.5 text-muted" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0z" />
+              </svg>
+              <p className="text-xs text-muted font-body">Tap to add cover image <span className="text-muted/60">(optional)</span></p>
+            </div>
+          )}
         {imagePreview && (
           <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
-            <p className="text-white text-xs font-body">Click to change image</p>
+            <p className="text-white text-xs font-body">Tap to change</p>
           </div>
         )}
       </div>
@@ -98,30 +89,31 @@ export default function BlogFormModal({ blog = null, onClose }) {
         validationSchema={schema}
         onSubmit={handleSubmit}
       >
-        <Form className="space-y-4">
+        <Form className="space-y-3 sm:space-y-4">
           <div>
             <label className="field-label">Title</label>
             <Field name="title" placeholder="What's your blog about?" className={inp} />
             <ErrorMessage name="title">{msg => <p className="text-xs text-red-500 mt-1">{msg}</p>}</ErrorMessage>
           </div>
-
           <div>
             <label className="field-label">Content</label>
-            <Field as="textarea" name="content" rows={5}
+            <Field as="textarea" name="content" rows={4}
               placeholder="Write your blog content here..."
               className={`${inp} resize-none`} />
             <ErrorMessage name="content">{msg => <p className="text-xs text-red-500 mt-1">{msg}</p>}</ErrorMessage>
           </div>
-
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl text-sm font-medium font-body text-body bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer">
+              className="flex-1 py-2.5 rounded-xl text-sm font-medium font-body text-body bg-slate-100 border border-slate-200 cursor-pointer">
               Cancel
             </button>
             <button type="submit" disabled={loading}
-              className="flex-1 py-2.5 rounded-xl text-sm font-semibold font-body text-white transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 rounded-xl text-sm font-semibold font-body text-white cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               style={{ background: 'linear-gradient(135deg, #6366f1, #4338ca)' }}>
-              {loading ? <><Spinner size={14} />{isEdit ? 'Updating...' : 'Publishing...'}</> : (isEdit ? 'Update Blog' : 'Publish Blog')}
+              {loading
+                ? <><Spinner size={14} />{isEdit ? 'Updating...' : 'Publishing...'}</>
+                : (isEdit ? 'Update Blog' : 'Publish Blog')
+              }
             </button>
           </div>
         </Form>
