@@ -105,7 +105,7 @@ const avatarSrc = preview || (user?.profilePic ? `${user.profilePic}?t=${Date.no
             {/* Info */}
             <div className="flex-1 text-center sm:text-left">
               <p className="font-display font-semibold text-base text-heading mb-0.5">Profile Photo</p>
-              <p className="text-muted text-xs font-body mb-3">JPG, PNG or WebP · max 5MB</p>
+              <p className="text-muted text-xs font-body mb-3">JPG, PNG or WebP · max 10MB</p>
               <input ref={fileRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
               <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium font-body text-brand-600 bg-brand-50 border border-brand-200 hover:bg-brand-100 transition-colors disabled:opacity-50 cursor-pointer">
